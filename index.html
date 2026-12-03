@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sapna ke liye 💖</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#140812; --wine:#4a1d3d; --rose:#a8486f; --blush:#f2a1b5;
+  --ink:#fff4f7; --pink:#ff8fb1; --gold:#ffe0a8;
+  --serif:'Tiro Devanagari Hindi',Georgia,'Noto Serif Devanagari',serif;
+  --sans:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--plum);color:var(--ink);font-family:var(--sans)}
+
+/* Backgrounds: dark for step 1, softer rose for steps 2-3 */
+.bg{position:fixed;inset:0;transition:opacity 1.6s ease}
+.bg-dark{background:radial-gradient(circle at 50% 38%,#3a1030 0%,#1b0a18 45%,#0d050c 100%)}
+.bg-soft{background:radial-gradient(circle at 20% 15%,rgba(255,214,224,.35),transparent 55%),linear-gradient(160deg,var(--wine) 0%,var(--rose) 58%,var(--blush) 100%);opacity:0}
+body:not([data-step="1"]) .bg-soft{opacity:1}
+#float,#fx{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+#float{z-index:1}#fx{z-index:60}
+.float{position:absolute;bottom:-40px;opacity:0;animation:floatUp linear forwards}
+@keyframes floatUp{10%{opacity:.55}100%{transform:translateY(-110vh) translateX(var(--dx));opacity:0}}
+.pop{position:absolute;font-size:20px;will-change:transform,opacity}
+
+/* Steps */
+.step{position:fixed;inset:0;z-index:5;display:flex;padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));overflow-y:auto;overflow-x:hidden;
+  opacity:0;visibility:hidden;transform:translateY(22px) scale(.98);transition:opacity .7s ease,transform .7s ease,visibility 0s .7s}
+.step.active{opacity:1;visibility:visible;transform:none;transition:opacity .8s ease .25s,transform .8s ease .25s,visibility 0s}
+.wrap{margin:auto;width:100%;max-width:420px;text-align:center}
+
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.2),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 18px 50px rgba(30,5,25,.35),inset 0 1px 0 rgba(255,255,255,.35);border-radius:28px;padding:30px 22px}
+
+h1,h2,.serif{font-family:var(--serif);font-weight:400}
+.btn{font-family:var(--sans);font-weight:600;font-size:1rem;color:#fff;border:0;cursor:pointer;padding:14px 30px;border-radius:999px;
+  background:linear-gradient(135deg,#ff9cbc,#ff5d8f);box-shadow:0 8px 24px rgba(255,93,143,.45);transition:transform .2s,box-shadow .2s}
+.btn:active{transform:scale(.95)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn.ghost{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);box-shadow:0 6px 18px rgba(0,0,0,.2)}
+
+/* Step 1 */
+.lock{width:150px;height:165px;margin:0 auto 28px;filter:drop-shadow(0 0 16px rgba(255,100,150,.85));animation:beat 1.8s ease-in-out infinite}
+.lock .shackle{transition:transform .7s cubic-bezier(.3,1.4,.5,1);transform-box:fill-box;transform-origin:100% 100%}
+.lock.open .shackle{transform:translateY(-12px) rotate(-28deg)}
+.lock.open{filter:drop-shadow(0 0 34px rgba(255,200,120,.95))}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.secret{font-size:clamp(1.25rem,5.6vw,1.6rem);line-height:1.6;margin:0 auto 32px;max-width:340px;text-shadow:0 0 22px rgba(255,120,170,.55)}
+#unlock{animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 8px 38px rgba(255,93,143,.85)}}
+
+/* Step 2 */
+.q{font-size:clamp(1.35rem,6vw,1.75rem);line-height:1.55;margin-bottom:30px}
+.row{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap}
+.slot{display:inline-block}
+#mummy{position:relative;z-index:30}
+#mummy.run{position:fixed;transition:left .55s cubic-bezier(.34,1.5,.5,1),top .55s cubic-bezier(.34,1.5,.5,1)}
+.tease{min-height:78px;margin-top:22px;padding:14px 16px;font-size:.95rem;line-height:1.55;border-radius:18px;opacity:0;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28)}
+.tease.show{opacity:1;animation:wobble .6s ease}
+@keyframes wobble{0%{transform:scale(.92) rotate(-1.5deg)}60%{transform:scale(1.03) rotate(1deg)}100%{transform:none}}
+
+/* Step 3 */
+.frame{width:min(72%,250px);aspect-ratio:4/5;margin:0 auto 20px;padding:9px;border-radius:26px;
+  background:linear-gradient(145deg,rgba(255,255,255,.4),rgba(255,255,255,.1));border:1px solid rgba(255,255,255,.5);
+  box-shadow:0 12px 34px rgba(60,10,45,.4),0 0 30px rgba(255,170,200,.35);animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.frame img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
+.frame .ph{display:none;width:100%;height:100%;place-items:center;border-radius:18px;background:rgba(255,255,255,.12);font-size:.85rem;padding:12px}
+h1{font-size:clamp(1.45rem,6.6vw,2rem);line-height:1.4;margin-bottom:18px;text-shadow:0 2px 16px rgba(80,10,50,.4)}
+.shayari{font-family:var(--serif);font-size:clamp(1.02rem,4.6vw,1.2rem);line-height:1.95;margin-bottom:22px}
+.shayari p{opacity:0;transform:translateY(10px)}
+.shayari p.show{opacity:1;transform:none;transition:opacity 1s ease,transform 1s ease}
+#gift{opacity:0;pointer-events:none;transition:opacity .8s,transform .2s}
+#gift.show{opacity:1;pointer-events:auto}
+#gift:disabled{opacity:.55;pointer-events:none}
+.reveal{display:none;margin-top:18px;padding:14px 16px;border-radius:18px;font-size:1rem;line-height:1.6;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32)}
+.reveal.show{display:block;animation:rise .8s ease both}
+button.reveal{width:100%;cursor:pointer;color:var(--ink);font-family:var(--sans);font-weight:500;background:linear-gradient(135deg,rgba(255,200,120,.45),rgba(255,120,170,.4))}
+button.reveal.show{animation:rise .8s ease both,glow2 1.8s ease-in-out .8s infinite}
+button.reveal:disabled{animation:none;opacity:.7;cursor:default}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes glow2{50%{box-shadow:0 0 28px rgba(255,210,140,.8)}}
+.sign{font-family:var(--serif);font-size:1.35rem;color:var(--gold);margin-top:22px}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body data-step="1">
+<div class="bg bg-dark"></div>
+<div class="bg bg-soft"></div>
+<div id="float" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>
+
+<!-- STEP 1: Suspense lock -->
+<section class="step active" id="s1">
+  <div class="wrap">
+    <svg class="lock" id="lock" viewBox="0 0 120 130" aria-hidden="true">
+      <path class="shackle" d="M36 42V28a24 24 0 0 1 48 0v14" fill="none" stroke="#ffc2d4" stroke-width="7" stroke-linecap="round"/>
+      <path d="M60 122C20 92 6 70 6 52c0-16 12-26 26-26 12 0 22 6 28 16 6-10 16-16 28-16 14 0 26 10 26 26 0 18-14 40-54 70z" fill="#ff5d8f"/>
+      <circle cx="60" cy="64" r="8" fill="#3a1030"/><path d="M56 68h8l3 20H53z" fill="#3a1030"/>
+    </svg>
+    <p class="secret serif">aapke liye eak secret message aaya hai sona click karo</p>
+    <button class="btn" id="unlock">Unlock karo 🔓</button>
+  </div>
+</section>
+
+<!-- STEP 2: Playful question -->
+<section class="step" id="s2" aria-hidden="true">
+  <div class="wrap glass" style="margin:auto">
+    <h2 class="q">tum mujhase jyada pyar karti ho ya apne mummy se</h2>
+    <div class="row">
+      <button class="btn" id="aapse">Aapse</button>
+      <span class="slot" id="slot"><button class="btn ghost" id="mummy">mummy</button></span>
+    </div>
+    <div class="tease" id="tease" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- STEP 3: Grand finale -->
+<section class="step" id="s3" aria-hidden="true">
+  <div class="wrap glass">
+    <div class="frame">
+      <!-- 📸 APNI PHOTO YAHAN LAGAO:
+           index.html ke saath same folder me apni photo "photo.jpg" naam se rakh do,
+           ya neeche src="photo.jpg" ko apni image ke naam/URL se badal do. -->
+      <img src="photo.jpg" alt="Sapna" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+      <div class="ph">📸 photo.jpg yahan lagao</div>
+    </div>
+    <h1>Happy Love Anniversary, Meri Madam Jii ❤️</h1>
+    <div class="shayari">
+      <p>आपकी मुस्कान की बात ही कुछ खास है,</p>
+      <p>आप पास हों तो हर लम्हा खूबसूरत एहसास है। ❤️</p>
+      <p>यूँ ही मुस्कुराती रहिए मैडम जी,</p>
+      <p>क्योंकि आपकी खुशी में ही दिन खास है। 🌸</p>
+    </div>
+    <button class="btn" id="gift">🎁 your gift</button>
+    <div class="reveal" id="r1">mai kafi nahi kya meri jaan jo gift chahiye 🥹💖😘</div>
+    <button class="reveal" id="r2">achha thik hai lo apna gift 🎁✨💝</button>
+    <div class="reveal" id="r3">gift lene ke liye milna padega ..... Milte hai aaj jagah tum batao. 💑🌹😘</div>
+    <p class="reveal sign" id="sign" style="background:none;border:0">your hubby 💌</p>
+  </div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const steps=[$('s1'),$('s2'),$('s3')], fx=$('fx');
+
+function go(n){
+  steps.forEach((s,i)=>{s.classList.toggle('active',i===n-1);s.setAttribute('aria-hidden',i!==n-1)});
+  document.body.dataset.step=n;
+  if(n===3) finale();
+}
+function burst(x,y,n=14){
+  const e=['💖','💗','🌸','✨','❤️'];
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span');s.className='pop';s.textContent=e[i%e.length];
+    s.style.left=x+'px';s.style.top=y+'px';fx.appendChild(s);
+    const a=Math.random()*6.28,d=60+Math.random()*100;
+    s.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:1},
+      {transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d}px)) scale(1.1)`,opacity:0}],
+      {duration:1100,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove();
+  }
+}
+const center=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+
+/* Floating background hearts */
+setInterval(()=>{
+  if(document.hidden) return;
+  const h=document.createElement('span');h.className='float';
+  h.textContent=['💗','💕','🌸','✨'][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+'%';h.style.fontSize=(12+Math.random()*16)+'px';
+  h.style.setProperty('--dx',(Math.random()*60-30)+'px');
+  h.style.animationDuration=(9+Math.random()*7)+'s';
+  $('float').appendChild(h);h.addEventListener('animationend',()=>h.remove());
+},900);
+
+/* STEP 1 */
+$('unlock').addEventListener('click',e=>{
+  $('lock').classList.add('open');$('unlock').disabled=true;
+  burst(...center($('lock')),16);
+  setTimeout(()=>go(2),1000);
+});
+
+/* STEP 2 */
+const mummy=$('mummy'),slot=$('slot'),tease=$('tease'),aapse=$('aapse');
+const first='arey yaar madam jii , mujhe laga aap mere se pyar karte ho';
+const rest=[
+  'Arey arey, itni jaldi kya hai? Sahi button "Aapse" wala hai na 😏💕',
+  'Mummy wala button pakadna itna aasaan nahi hai madam jii 🙈',
+  'Dil pe haath rakh ke bolo, sach mein mummy? 🥺💖',
+  'Pakad ke dikhao! Button bhi mujhse zyada shararati hai 😜',
+  'Mummy se toh roz milti ho, mujhe bhi thoda pyar de do na 🥰',
+  'Oho! Button bhi bhaag gaya, kyunki pyar toh meri taraf hai ❤️'
+];
+let queue=[first],last=first,moved=false;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function nextMsg(){
+  if(!queue.length){queue=shuffle(rest.slice());if(queue[0]===last)queue.push(queue.shift())}
+  return last=queue.shift();
+}
+const hit=(x,y,w,h,r)=>x<r.right+12&&x+w>r.left-12&&y<r.bottom+12&&y+h>r.top-12;
+function moveMummy(){
+  const w=mummy.offsetWidth,h=mummy.offsetHeight;
+  if(!moved){
+    const r=mummy.getBoundingClientRect();
+    slot.style.width=r.width+'px';slot.style.height=r.height+'px';
+    mummy.classList.add('run');mummy.style.left=r.left+'px';mummy.style.top=r.top+'px';
+    void mummy.offsetWidth;moved=true;
+  }
+  const W=document.documentElement.clientWidth,H=window.innerHeight,m=10;
+  const ar=aapse.getBoundingClientRect(),tr=tease.getBoundingClientRect(),cx=parseFloat(mummy.style.left),cy=parseFloat(mummy.style.top);
+  let x,y,t=0;
+  do{x=m+Math.random()*(W-w-2*m);y=m+Math.random()*(H-h-2*m);t++}
+  while(t<30&&(hit(x,y,w,h,ar)||hit(x,y,w,h,tr)||Math.hypot(x-cx,y-cy)<90));
+  mummy.style.left=x+'px';mummy.style.top=y+'px';
+  tease.textContent=nextMsg();tease.classList.remove('show');void tease.offsetWidth;tease.classList.add('show');
+}
+mummy.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')moveMummy()});
+mummy.addEventListener('pointerdown',e=>{e.preventDefault();moveMummy()});
+mummy.addEventListener('click',e=>{if(e.detail===0)moveMummy()}); /* keyboard Enter/Space */
+window.addEventListener('resize',()=>{
+  if(!moved)return;
+  const W=document.documentElement.clientWidth,H=window.innerHeight,m=10;
+  mummy.style.left=Math.min(parseFloat(mummy.style.left),W-mummy.offsetWidth-m)+'px';
+  mummy.style.top=Math.min(parseFloat(mummy.style.top),H-mummy.offsetHeight-m)+'px';
+});
+aapse.addEventListener('click',()=>{
+  aapse.disabled=true;burst(...center(aapse),18);
+  mummy.style.visibility='hidden';setTimeout(()=>go(3),700);
+});
+
+/* STEP 3 */
+let started=false;
+function finale(){
+  if(started)return;started=true;
+  const lines=document.querySelectorAll('.shayari p');
+  setTimeout(()=>burst(innerWidth/2,innerHeight/3,22),900);
+  lines.forEach((l,i)=>setTimeout(()=>l.classList.add('show'),1500+i*1000));
+  setTimeout(()=>$('gift').classList.add('show'),1500+lines.length*1000+300);
+}
+const show=el=>{el.classList.add('show');setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),120)};
+$('gift').addEventListener('click',()=>{
+  $('gift').disabled=true;burst(...center($('gift')),14);show($('r1'));
+  setTimeout(()=>show($('r2')),3600);
+});
+$('r2').addEventListener('click',()=>{
+  $('r2').disabled=true;burst(...center($('r2')),22);show($('r3'));
+  setTimeout(()=>{show($('sign'));burst(innerWidth/2,innerHeight/2,26)},1400);
+});
+</script>
+</body>
+</html>
